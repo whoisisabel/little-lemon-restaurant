@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Book a Table - Little Lemon</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Markazi+Text&family=Roboto:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon" />
+  </head>
+  <body>
+    <header>
+      <img src="logos/logo.png" alt="Little Lemon Logo" />
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="book.html" class="active">Book</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <h1 class="page-title"><span>Book a Table</span></h1>
+      <form class="booking-form">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="Your Name" required />
+
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="you@example.com" required />
+
+        <label for="date">Date</label>
+        <input type="date" id="date" required />
+
+        <label for="time">Time</label>
+        <input type="time" id="time" required />
+
+        <label for="guests">Number of Guests</label>
+        <input type="number" id="guests" min="1" max="20" required />
+
+        <button type="submit" class="btn">Reserve Now</button>
+      </form>
+    </main>
+
+    <footer>
+      <div>
+        <img src="logos/footer.png" alt="Footer Logo" />
+      </div>
+      <div>
+        <p>&copy; 2026 Little Lemon</p>
+      </div>
+    </footer>
+  </body>
+</html>

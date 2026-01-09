@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="author" content="Little Lemon">
+    <meta name="description" content="Little Lemon Restaurant">
+    <title>Menu - Little Lemon</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Markazi+Text&family=Roboto:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon" />
+  </head>
+  <body>
+    <header>
+      <img src="logos/logo.png" alt="Little Lemon Logo" />
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html" class="active">Menu</a></li>
+          <li><a href="book.html">Book</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <h1 class="page-title"><span>Our Menu</span></h1>
+      <section class="menu-items animate-on-scroll">
+        <article class="menu-item">
+          <img src="images/dish1.jpg" alt="Grilled Sea Bass" />
+          <h2>Grilled Sea Bass</h2>
+          <p>
+            Fresh sea bass with lemon and herbs, served with roasted vegetables.
+          </p>
+          <span class="price">$24</span>
+        </article>
+
+        <article class="menu-item">
+          <img src="images/dish2.jpg" alt="Mediterranean Salad" />
+          <h2>Mediterranean Salad</h2>
+          <p>
+            A mix of fresh vegetables, olives, feta, and olive oil dressing.
+          </p>
+          <span class="price">$14</span>
+        </article>
+
+        <article class="menu-item">
+          <img src="images/dish3.jpg" alt="Lamb Kofta" />
+          <h2>Lamb Kofta</h2>
+          <p>Juicy lamb skewers with garlic yogurt sauce and couscous.</p>
+          <span class="price">$20</span>
+        </article>
+
+        <article class="menu-item">
+          <img src="images/dish4.jpg" alt="Hummus Plate" />
+          <h2>Hummus Plate</h2>
+          <p>Classic hummus with olive oil, paprika, and warm pita bread.</p>
+          <span class="price">$10</span>
+        </article>
+
+        <article class="menu-item">
+          <img src="images/dish5.jpg" alt="Falafel Wrap" />
+          <h2>Falafel Wrap</h2>
+          <p>
+            Crispy falafel with fresh vegetables and tahini sauce in a warm
+            wrap.
+          </p>
+          <span class="price">$12</span>
+        </article>
+
+        <article class="menu-item">
+          <img src="images/dish6.jpg" alt="Baklava Dessert" />
+          <h2>Baklava Dessert</h2>
+          <p>
+            Sweet layered pastry with nuts and honey, a Mediterranean classic.
+          </p>
+          <span class="price">$8</span>
+        </article>
+
+        <article class="menu-item">
+          <img src="images/dish7.jpg" alt="Grilled Chicken Souvlaki" />
+          <h2>Grilled Chicken Souvlaki</h2>
+          <p>Tender chicken skewers marinated with lemon, garlic, and herbs.</p>
+          <span class="price">$18</span>
+        </article>
+
+        <article class="menu-item">
+          <img src="images/dish8.jpg" alt="Seafood Paella" />
+          <h2>Seafood Paella</h2>
+          <p>
+            Saffron rice with shrimp, mussels, and calamari, Mediterranean
+            style.
+          </p>
+          <span class="price">$26</span>
+        </article>
+
+        <article class="menu-item">
+          <img src="images/dish9.jpg" alt="Spanakopita" />
+          <h2>Spanakopita</h2>
+          <p>Spinach and feta cheese wrapped in crispy filo pastry.</p>
+          <span class="price">$11</span>
+        </article>
+
+        <article class="menu-item">
+          <img src="images/dish10.jpg" alt="Moussaka" />
+          <h2>Moussaka</h2>
+          <p>
+            Layered eggplant, potato, and minced lamb baked with béchamel sauce.
+          </p>
+          <span class="price">$22</span>
+        </article>
+
+        <article class="menu-item">
+          <img src="images/dish11.jpg" alt="Greek Yogurt with Honey" />
+          <h2>Greek Yogurt with Honey</h2>
+          <p>Thick Greek yogurt topped with local honey and walnuts.</p>
+          <span class="price">$7</span>
+        </article>
+
+        <article class="menu-item">
+          <img src="images/dish12.jpg" alt="Stuffed Grape Leaves" />
+          <h2>Stuffed Grape Leaves</h2>
+          <p>Grape leaves filled with rice, herbs, and pine nuts.</p>
+          <span class="price">$12</span>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <div>
+        <img src="logos/footer.png" alt="Footer Logo" />
+      </div>
+      <div>
+        <p>&copy; 2026 Little Lemon</p>
+      </div>
+    </footer>
+    <script>
+      const scrollElements = document.querySelectorAll(".animate-on-scroll");
+
+      const elementInView = (el, dividend = 1) => {
+        const elementTop = el.getBoundingClientRect().top;
+        return (
+          elementTop <=
+          (window.innerHeight || document.documentElement.clientHeight) /
+            dividend
+        );
+      };
+
+      const displayScrollElement = (el) => el.classList.add("visible");
+      const hideScrollElement = (el) => el.classList.remove("visible");
+
+      const handleScrollAnimation = () => {
+        scrollElements.forEach((el) => {
+          if (elementInView(el, 1.25)) {
+            displayScrollElement(el);
+          } else {
+            hideScrollElement(el);
+          }
+        });
+      };
+
+      window.addEventListener("scroll", () => {
+        handleScrollAnimation();
+      });
+
+      // Trigger animations on load
+      window.addEventListener("load", () => {
+        handleScrollAnimation();
+      });
+    </script>
+  </body>
+</html>
